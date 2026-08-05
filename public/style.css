@@ -1,0 +1,40 @@
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+.player{
+
+    width:40px;
+    height:40px;
+
+    position:absolute;
+
+}
+
+.red{
+
+    background:red;
+
+}
+
+.blue{
+
+    background:blue;
+
+}
+
+#coin{
+
+    width:25px;
+    height:25px;
+
+    border-radius:50%;
+
+    background:gold;
+
+    position:absolute;
+
+}
