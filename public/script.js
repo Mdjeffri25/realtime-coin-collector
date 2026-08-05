@@ -9,11 +9,21 @@ const p1=document.getElementById("player1");
 const p2=document.getElementById("player2");
 const coin=document.getElementById("coin");
 
-socket.on("role",(r)=>{
+socket.on("role", (r) => {
 
-    role=r;
+    role = r;
 
-    document.getElementById("role").innerHTML=r;
+    document.getElementById("role").innerHTML = r;
+
+    if(role === "Player1"){
+        x = 100;
+        y = 100;
+    }
+
+    if(role === "Player2"){
+        x = 500;
+        y = 300;
+    }
 
 });
 
@@ -51,17 +61,26 @@ document.addEventListener("keydown",(e)=>{
 
 socket.on("state",(game)=>{
 
-    p1.style.left=game.player1.x+"px";
-    p1.style.top=game.player1.y+"px";
+    p1.style.left = game.player1.x + "px";
+    p1.style.top  = game.player1.y + "px";
 
-    p2.style.left=game.player2.x+"px";
-    p2.style.top=game.player2.y+"px";
+    p2.style.left = game.player2.x + "px";
+    p2.style.top  = game.player2.y + "px";
 
-    coin.style.left=game.coin.x+"px";
-    coin.style.top=game.coin.y+"px";
+    coin.style.left = game.coin.x + "px";
+    coin.style.top  = game.coin.y + "px";
 
-    document.getElementById("p1score").innerHTML=game.player1.score;
+    document.getElementById("p1score").innerHTML = game.player1.score;
+    document.getElementById("p2score").innerHTML = game.player2.score;
 
-    document.getElementById("p2score").innerHTML=game.player2.score;
+    if(role === "Player1"){
+        x = game.player1.x;
+        y = game.player1.y;
+    }
+
+    if(role === "Player2"){
+        x = game.player2.x;
+        y = game.player2.y;
+    }
 
 });

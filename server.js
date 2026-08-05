@@ -63,19 +63,14 @@ io.on("connection", (socket) => {
 function checkCoin() {
 
     if (collision(game.player1, game.coin)) {
-
         game.player1.score++;
-
         randomCoin();
-
+        return;
     }
 
     if (collision(game.player2, game.coin)) {
-
         game.player2.score++;
-
         randomCoin();
-
     }
 
 }
